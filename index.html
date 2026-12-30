@@ -5,3 +5,804 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>U. Baby Sudhishna — AI Student & Builder</title>
 <!-- deep navy & cream theme -->
+<meta name="description" content="Portfolio of U. Baby Sudhishna — B.Tech Artificial Intelligence student at Amrita Vishwa Vidyapeetham, builder of RoomCraft AI and Grilled Chicken.">
+<meta property="og:title" content="U. Baby Sudhishna — AI Student & Builder">
+<meta property="og:description" content="B.Tech Artificial Intelligence student at Amrita Vishwa Vidyapeetham. Builder of RoomCraft AI and Grilled Chicken.">
+<meta property="og:type" content="profile">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08111f;
+    --surface:#0f1c30;
+    --surface-2:#14243c;
+    --surface-3:#1b2f4d;
+    --text:#f4ecd8;
+    --text-soft:#d8cfb8;
+    --muted:#9aa7b8;
+    --line:rgba(244,236,216,.10);
+    --line-2:rgba(244,236,216,.22);
+    --accent:#efe0bd;
+    --accent-2:#7fa8d4;
+    --accent-soft:rgba(239,224,189,.10);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:#08111f}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+
+  /* deep navy ambient glows */
+  .bg-glow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .bg-glow span{position:absolute;border-radius:50%;filter:blur(110px);opacity:.5}
+  .bg-glow .g1{width:620px;height:620px;top:-260px;left:-200px;background:rgba(239,224,189,.10)}
+  .bg-glow .g2{width:520px;height:520px;top:38%;right:-240px;background:rgba(127,168,212,.09)}
+  .bg-glow .g3{width:460px;height:460px;bottom:-200px;left:28%;background:rgba(239,224,189,.06)}
+
+  /* ---------- SCROLL PROGRESS ---------- */
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:70;
+    background:var(--accent);box-shadow:0 0 12px rgba(239,224,189,.6);transition:width .12s linear}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:60;
+    background:rgba(8,17,31,.78);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:-.01em}
+  .brand-mark{
+    width:36px;height:36px;border-radius:50%;
+    background:var(--accent);color:#08111f;
+    display:grid;place-items:center;
+    font-family:'Instrument Serif',serif;font-size:20px;
+    box-shadow:0 0 0 1px rgba(239,224,189,.5), 0 0 22px rgba(239,224,189,.28);
+  }
+  .nav-links{display:flex;gap:4px;font-size:14px;color:var(--muted)}
+  .nav-links a{padding:7px 13px;border-radius:999px;transition:color .2s,background .2s}
+  .nav-links a:hover{color:var(--text);background:rgba(244,236,216,.06)}
+  .nav-links a.active{color:#08111f;background:var(--accent);font-weight:600}
+  .nav-cta{
+    font-size:13.5px;font-weight:600;
+    padding:9px 17px;border-radius:999px;
+    border:1px solid var(--line-2);
+    transition:background .2s,border-color .2s,color .2s,transform .2s;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--accent);color:#08111f;border-color:var(--accent);transform:translateY(-1px)}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:88px 0 76px;overflow:hidden;z-index:1}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(244,236,216,.10) 1px,transparent 1px);
+    background-size:26px 26px;
+    mask-image:radial-gradient(ellipse 70% 75% at 35% 40%,#000 8%,transparent 70%);
+    -webkit-mask-image:radial-gradient(ellipse 70% 75% at 35% 40%,#000 8%,transparent 70%);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:64px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
+    margin-bottom:24px;
+    padding:7px 14px;
+    border:1px solid rgba(239,224,189,.35);
+    border-radius:999px;
+    background:var(--accent-soft);
+  }
+  h1{
+    font-family:'Instrument Serif',serif;font-weight:400;
+    font-size:clamp(2.7rem,5.6vw,4.55rem);
+    line-height:1.0;letter-spacing:-.02em;
+    margin-bottom:26px;
+  }
+  .hero-name{font-size:clamp(3.1rem,6.6vw,5.6rem);line-height:.96;letter-spacing:-.02em;margin-bottom:24px}
+  .hero-name .hl{
+    display:inline-block;background:var(--accent);color:#08111f;
+    padding:0 .12em .02em;border-radius:.08em;
+    box-shadow:0 0 0 1px rgba(239,224,189,.55), 0 16px 46px rgba(239,224,189,.28);
+    transform:rotate(-1.4deg);
+  }
+  .hero-sub{font-size:17.5px;color:var(--muted);max-width:50ch;margin-bottom:36px}
+  .hero-sub strong{color:var(--text);font-weight:600}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:14px 26px;border-radius:999px;
+    font-size:14.5px;font-weight:600;
+    background:none;border:1px solid transparent;cursor:pointer;font-family:inherit;color:inherit;
+    transition:transform .18s,background .2s,color .2s,border-color .2s,box-shadow .2s;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--accent);color:#08111f;box-shadow:0 10px 30px rgba(239,224,189,.22)}
+  .btn-primary:hover{background:#fbf0d4;box-shadow:0 14px 36px rgba(239,224,189,.32)}
+  .btn-ghost{border-color:var(--line-2);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);background:rgba(239,224,189,.06)}
+
+  /* portrait */
+  .portrait{position:relative;margin:0;isolation:isolate}
+  .portrait-glow{
+    position:absolute;inset:-14%;z-index:-1;
+    background:radial-gradient(circle at 50% 45%,rgba(239,224,189,.22),transparent 62%);
+    filter:blur(24px);
+  }
+  .portrait::before{
+    content:"";position:absolute;inset:-14px;z-index:-1;
+    border:1px dashed rgba(244,236,216,.28);border-radius:34px;
+    animation:spin 70s linear infinite;
+  }
+  .portrait img{
+    width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 30%;
+    border-radius:26px;
+    border:1px solid rgba(244,236,216,.18);
+    box-shadow:0 0 0 1px rgba(239,224,189,.22), 0 30px 80px rgba(0,0,0,.7), 0 0 60px rgba(239,224,189,.10);
+    filter:grayscale(1) contrast(1.2) brightness(1.04);
+  }
+  .halftone{
+    position:absolute;inset:0;border-radius:26px;pointer-events:none;
+    background-image:radial-gradient(circle, rgba(0,0,0,.78) 1.2px, transparent 1.55px);
+    background-size:5px 5px;
+    mix-blend-mode:multiply;opacity:.6;
+  }
+  .halftone-tint{
+    position:absolute;inset:0;border-radius:26px;pointer-events:none;
+    background:linear-gradient(150deg, rgba(239,224,189,.30), transparent 55%, rgba(127,168,212,.20));
+    mix-blend-mode:soft-light;opacity:.75;
+  }
+  .badge{
+    position:absolute;display:flex;align-items:center;gap:10px;
+    background:var(--surface-2);
+    border:1px solid rgba(244,236,216,.18);
+    border-radius:12px;padding:11px 16px;
+    font-size:13px;font-weight:600;
+    box-shadow:0 12px 34px rgba(0,0,0,.6), 0 0 0 1px rgba(239,224,189,.14);
+    animation:float 6s ease-in-out infinite;
+  }
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .badge-top{top:16px;right:-16px}
+  .badge-bottom{bottom:-18px;left:-18px;padding:14px 18px;animation-delay:-3s}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(239,224,189,.18);animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(239,224,189,.18)}50%{box-shadow:0 0 0 9px rgba(239,224,189,.06)}}
+  .badge-num{font-family:'Instrument Serif',serif;font-size:24px;color:var(--accent);line-height:1}
+  .badge-label{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:500}
+
+  /* ---------- STAT BAND ---------- */
+  .band{border-top:1px solid rgba(239,224,189,.35);border-bottom:1px solid var(--line);padding:0;position:relative;z-index:1;background:var(--surface);color:var(--text)}
+  .band-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .band-item{padding:34px 26px;border-left:1px solid var(--line);position:relative}
+  .band-item:first-child{border-left:none}
+  .band-num{font-family:'Instrument Serif',serif;font-size:clamp(2rem,3.2vw,2.6rem);color:var(--text);line-height:1.05;letter-spacing:-.01em}
+  .band-num span{color:var(--accent)}
+  .band-label{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-top:8px}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{position:relative;z-index:1}
+  .sec{padding:92px 0;border-top:1px solid var(--line);scroll-margin-top:78px}
+  .sec-first{border-top:none}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:48px}
+  .sec-num{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--accent);letter-spacing:.12em}
+  .sec-title{font-family:'Instrument Serif',serif;font-size:clamp(2rem,3.4vw,2.7rem);font-weight:400;letter-spacing:-.01em}
+  .sec-note{margin-left:auto;font-size:13.5px;color:var(--muted);max-width:34ch;text-align:right}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:60px}
+  .about-text p{color:var(--muted);font-size:16px;margin-bottom:18px}
+  .about-text p:last-child{margin-bottom:0}
+  .about-text p strong{color:var(--text);font-weight:600}
+  .edu-list{display:flex;flex-direction:column;gap:14px;position:relative}
+  .edu-item{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;padding:22px 24px;
+    display:flex;justify-content:space-between;align-items:center;gap:18px;
+    transition:border-color .25s,transform .25s,box-shadow .25s;
+  }
+  .edu-item:hover{border-color:rgba(239,224,189,.5);transform:translateX(5px);box-shadow:-6px 0 0 -2px var(--accent), 0 14px 34px rgba(0,0,0,.45)}
+  .edu-school{font-weight:600;font-size:15.5px}
+  .edu-detail{font-size:13px;color:var(--muted);margin-top:4px}
+  .edu-score{
+    font-family:'Instrument Serif',serif;font-size:24px;
+    color:var(--accent);white-space:nowrap;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .proj{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);padding:32px;
+    display:flex;flex-direction:column;
+    transition:border-color .3s,transform .3s,box-shadow .3s;
+    position:relative;overflow:hidden;
+  }
+  .proj::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:2px;
+    background:var(--accent);
+    opacity:0;transition:opacity .3s;
+  }
+  .proj:hover{border-color:rgba(239,224,189,.45);transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(239,224,189,.18)}
+  .proj:hover::before{opacity:1}
+  .proj-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;gap:12px}
+  .proj-tag{
+    font-family:'JetBrains Mono',monospace;font-size:10.5px;
+    letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent-2);border:1px solid rgba(127,168,212,.35);
+    background:rgba(127,168,212,.08);
+    padding:5px 11px;border-radius:999px;
+  }
+  .proj-link{
+    width:36px;height:36px;border-radius:50%;
+    border:1px solid var(--line-2);display:grid;place-items:center;
+    color:var(--muted);transition:all .22s;flex-shrink:0;font-size:14px;
+  }
+  .proj:hover .proj-link{background:var(--accent);color:#08111f;border-color:var(--accent);transform:rotate(45deg)}
+  .proj h3{font-family:'Instrument Serif',serif;font-size:1.85rem;font-weight:400;letter-spacing:-.01em;margin-bottom:12px}
+  .proj p{color:var(--muted);font-size:14.5px;margin-bottom:22px;flex:1}
+  .proj-feats{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+  .proj-feats li{font-size:13.5px;color:var(--muted);padding-left:20px;position:relative}
+  .proj-feats li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;
+    padding:5px 11px;border-radius:8px;
+    background:var(--surface-3);color:var(--text-soft);
+    border:1px solid var(--line);
+    transition:color .2s,border-color .2s,background .2s;
+  }
+  .proj:hover .chip{color:var(--text);border-color:var(--line-2);background:var(--surface-2)}
+  .proj-cta{
+    display:inline-flex;align-items:center;gap:8px;margin-top:20px;
+    font-size:13px;font-weight:600;color:var(--accent);
+  }
+  .proj-cta:hover{text-decoration:underline}
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .skill-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:16px;padding:26px;
+    transition:border-color .25s,transform .25s,box-shadow .25s;
+  }
+  .skill-card:hover{border-color:rgba(239,224,189,.45);transform:translateY(-4px);box-shadow:0 20px 46px rgba(0,0,0,.5), 0 0 0 1px rgba(239,224,189,.16)}
+  .skill-icon{
+    width:42px;height:42px;border-radius:12px;
+    display:grid;place-items:center;margin-bottom:18px;
+    background:var(--accent-soft);border:1px solid rgba(239,224,189,.28);
+    color:var(--accent);
+  }
+  .skill-card h4{
+    font-size:11.5px;text-transform:uppercase;letter-spacing:.14em;
+    color:var(--accent);margin-bottom:16px;font-weight:600;
+  }
+  .skill-card .chips{gap:8px}
+
+  /* ---------- RESUME ---------- */
+  .resume-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);padding:44px;
+    position:relative;
+    box-shadow:0 30px 70px rgba(0,0,0,.5), 0 0 0 1px rgba(239,224,189,.10);
+  }
+  .resume-head{display:flex;justify-content:space-between;align-items:flex-start;gap:26px;flex-wrap:wrap;padding-bottom:26px;border-bottom:1px solid var(--line);margin-bottom:30px}
+  .resume-id{display:flex;align-items:center;gap:18px}
+  .resume-avatar{width:70px;height:70px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);filter:grayscale(1) contrast(1.15)}
+  .resume-name{font-family:'Instrument Serif',serif;font-size:2rem;letter-spacing:-.01em;line-height:1.15}
+  .resume-role{font-size:13.5px;color:var(--muted);margin-top:5px}
+  .resume-contact{font-size:13px;color:var(--muted);text-align:right;line-height:1.9}
+  .resume-contact a:hover{color:var(--accent)}
+  .resume-block{margin-bottom:28px}
+  .resume-block:last-of-type{margin-bottom:0}
+  .resume-block h4{font-size:11.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);margin-bottom:14px;font-weight:600}
+  .resume-row{display:flex;justify-content:space-between;gap:18px;padding:10px 0;font-size:14.5px}
+  .resume-row .r-main{color:var(--text)}
+  .resume-row .r-sub{color:var(--muted);font-size:13px;margin-top:3px}
+  .resume-row .r-side{color:var(--muted);font-size:13px;white-space:nowrap;font-family:'JetBrains Mono',monospace}
+  .resume-list{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .resume-list li{font-size:14px;color:var(--muted);padding-left:20px;position:relative}
+  .resume-list li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .resume-list li strong{color:var(--text);font-weight:600}
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    background:var(--surface);
+    color:var(--text);
+    border:1px solid rgba(239,224,189,.30);
+    border-radius:26px;padding:64px 56px;text-align:center;
+    position:relative;overflow:hidden;
+    box-shadow:0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(239,224,189,.10), 0 0 90px rgba(239,224,189,.08);
+  }
+  .contact::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(244,236,216,.12) 1px,transparent 1px);
+    background-size:22px 22px;
+    mask-image:radial-gradient(ellipse 70% 90% at 50% 0%,#000 10%,transparent 70%);
+    -webkit-mask-image:radial-gradient(ellipse 70% 90% at 50% 0%,#000 10%,transparent 70%);
+    pointer-events:none;
+  }
+  .contact h2{
+    font-family:'Instrument Serif',serif;font-size:clamp(2.1rem,3.8vw,3rem);
+    font-weight:400;letter-spacing:-.01em;margin-bottom:16px;position:relative;
+  }
+  .contact p{color:var(--muted);max-width:46ch;margin:0 auto 32px;position:relative;font-size:16px}
+  .contact-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative}
+  .contact .btn-primary{background:var(--accent);color:#08111f;box-shadow:0 10px 30px rgba(239,224,189,.25)}
+  .contact .btn-primary:hover{background:#fbf0d4;box-shadow:0 14px 36px rgba(239,224,189,.35)}
+  .contact .btn-ghost{border-color:var(--line-2);color:var(--text)}
+  .contact .btn-ghost:hover{border-color:var(--accent);color:var(--accent);background:rgba(239,224,189,.06)}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:30px 0;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:13px;color:var(--muted);flex-wrap:wrap;gap:12px;
+    position:relative;z-index:1;
+  }
+  footer a:hover{color:var(--accent)}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .badge,.portrait::before{animation:none}
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:980px){
+    .hero-inner{grid-template-columns:1fr;gap:56px}
+    .portrait{max-width:420px;margin:0 auto}
+    .about-grid{grid-template-columns:1fr;gap:40px}
+    .proj-grid{grid-template-columns:1fr}
+    .skills-grid{grid-template-columns:1fr 1fr}
+    .band-grid{grid-template-columns:1fr 1fr}
+    .band-item:nth-child(3){border-left:none}
+    .band-item:nth-child(n+3){border-top:1px solid var(--line)}
+    .sec-note{display:none}
+  }
+  @media(max-width:640px){
+    .wrap{padding:0 20px}
+    .nav-links{display:none}
+    .hero{padding:56px 0 56px}
+    .sec{padding:66px 0}
+    .skills-grid{grid-template-columns:1fr}
+    .contact{padding:44px 24px}
+    .resume-card{padding:28px 22px}
+    .resume-contact{text-align:left}
+    .badge-top{right:0}
+    .badge-bottom{left:0}
+    .band-item{padding:26px 20px}
+  }
+
+  /* ---------- PRINT: resume only ---------- */
+  @media print{
+    header,.progress,.bg-glow,footer,.hero,.band,#about,#projects,#skills,#contact,.sec-head,.resume-actions{display:none !important}
+    body{background:#fff;color:#111}
+    #resume{padding:0;border:none}
+    .resume-card{border:none;background:#fff;padding:0;border-radius:0;box-shadow:none}
+    .resume-name,.r-main,.resume-list li strong{color:#111}
+    .resume-block h4{color:#111}
+    .resume-role,.resume-contact,.resume-row .r-sub,.resume-row .r-side,.resume-list li{color:#333}
+    .resume-list li::before{background:#111}
+    .resume-contact a{color:#111}
+    .reveal{opacity:1 !important;transform:none !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="bg-glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <span class="brand-mark">S</span>
+      <span>Sudhishna</span>
+    </a>
+    <nav class="nav-links" id="navlinks">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="https://github.com/ubsudhishna-ai" target="_blank" rel="noopener" class="nav-cta">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow">B.Tech Artificial Intelligence · First Year</div>
+        <h1 class="hero-name">U. Baby <span class="hl">Sudhishna</span></h1>
+        <p class="hero-sub">
+          An AI undergraduate at <strong>Amrita Vishwa Vidyapeetham</strong>.
+          I like turning ideas into working software — from AI-assisted interior design studios
+          to interactive recipe builders.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View my projects →</a>
+          <a href="https://github.com/ubsudhishna-ai" target="_blank" rel="noopener" class="btn btn-ghost">GitHub profile ↗</a>
+        </div>
+      </div>
+
+      <figure class="portrait">
+        <div class="portrait-glow" aria-hidden="true"></div>
+        <img src="images/portrait.jpg" alt="Portrait of U. Baby Sudhishna" width="900" height="900">
+        <div class="halftone" aria-hidden="true"></div>
+        <div class="halftone-tint" aria-hidden="true"></div>
+        <div class="badge badge-top"><span class="dot"></span>Open to collaborate</div>
+        <div class="badge badge-bottom">
+          <span class="badge-num">9.42</span>
+          <span class="badge-label">CGPA · Sem 1</span>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- STAT BAND -->
+  <div class="band">
+    <div class="wrap band-grid">
+      <div class="band-item">
+        <div class="band-num">95.8<span>%</span></div>
+        <div class="band-label">Class 10 · ICSE</div>
+      </div>
+      <div class="band-item">
+        <div class="band-num">96.9<span>%</span></div>
+        <div class="band-label">Class 12 · Narayana</div>
+      </div>
+      <div class="band-item">
+        <div class="band-num">9.42</div>
+        <div class="band-label">CGPA · Sem 1</div>
+      </div>
+      <div class="band-item">
+        <div class="band-num">2</div>
+        <div class="band-label">Shipped projects</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" class="sec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">About</h2>
+        <p class="sec-note">A quick look at where I've studied and what I'm focused on.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            I'm currently in my <strong>first year of B.Tech in Artificial Intelligence</strong> at
+            <strong>Amrita Vishwa Vidyapeetham</strong>. My interest sits at the intersection of AI,
+            spatial reasoning and interface design — I enjoy projects where a model or an algorithm
+            has to meet a real person's screen.
+          </p>
+          <p>
+            Outside coursework I build and collaborate on technical projects — I'm also a member of the
+            <strong>ACM club</strong>. I've shipped two full applications so far: an AI-assisted interior
+            design studio and an interactive recipe builder — both live and open on my GitHub.
+          </p>
+          <p>
+            I care about software that is <strong>usable, accessible and honest</strong> about what it
+            can do. When I'm not coding, I'm usually reading about how AI systems are designed and
+            evaluated.
+          </p>
+        </div>
+        <div class="edu-list reveal">
+          <div class="edu-item">
+            <div>
+              <div class="edu-school">Amrita Vishwa Vidyapeetham</div>
+              <div class="edu-detail">B.Tech · Artificial Intelligence · First Year</div>
+            </div>
+            <div class="edu-score">9.42 CGPA</div>
+          </div>
+          <div class="edu-item">
+            <div>
+              <div class="edu-school">Narayana</div>
+              <div class="edu-detail">Class 12 · Senior Secondary</div>
+            </div>
+            <div class="edu-score">96.9%</div>
+          </div>
+          <div class="edu-item">
+            <div>
+              <div class="edu-school">The Hyderabad Public School</div>
+              <div class="edu-detail">Class 10 · ICSE Board</div>
+            </div>
+            <div class="edu-score">95.8%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="sec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">Projects</h2>
+        <p class="sec-note">Pulled straight from my GitHub repositories.</p>
+      </div>
+      <div class="proj-grid">
+
+        <article class="proj reveal">
+          <div class="proj-top">
+            <span class="proj-tag">AI · Spatial Design</span>
+            <a class="proj-link" href="https://github.com/ubsudhishna-ai/Interior-Design" target="_blank" rel="noopener" aria-label="Interior-Design on GitHub">↗</a>
+          </div>
+          <h3>RoomCraft AI</h3>
+          <p>
+            An interactive AI-assisted house interior design and spatial planning studio. Upload room
+            photos, set real-world dimensions, and get an ergonomic placement plan with synchronized
+            2D and 3D views.
+          </p>
+          <ul class="proj-feats">
+            <li>Interactive floor plan with drag, rotate, lock and remove</li>
+            <li>Procedural Three.js room synced with the 2D blueprint</li>
+            <li>Furniture picks, budget tracking and CSV / JSON export</li>
+            <li>Layout scoring with boundary, overlap and clearance checks</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Next.js</span>
+            <span class="chip">TypeScript</span>
+            <span class="chip">Three.js</span>
+            <span class="chip">Tailwind CSS</span>
+            <span class="chip">Framer Motion</span>
+            <span class="chip">Zod</span>
+          </div>
+          <a class="proj-cta" href="https://interior-design-gold-mu.vercel.app" target="_blank" rel="noopener">View it live ↗</a>
+        </article>
+
+        <article class="proj reveal">
+          <div class="proj-top">
+            <span class="proj-tag">Web App · Interactive</span>
+            <a class="proj-link" href="https://github.com/ubsudhishna-ai/Grilled_Chicken" target="_blank" rel="noopener" aria-label="Grilled_Chicken on GitHub">↗</a>
+          </div>
+          <h3>Grilled Chicken</h3>
+          <p>
+            A responsive interactive recipe builder for custom grilled chicken meals. Pick a cut,
+            flavor, heat, equipment, servings, dietary preferences and sides — then generate a
+            complete recipe with scaled ingredients and step timers.
+          </p>
+          <ul class="proj-feats">
+            <li>Five-step guided recipe builder with progress indicator</li>
+            <li>Scaled ingredient measurements tailored to your choices</li>
+            <li>Copyable recipe card, interactive timers and cook mode</li>
+            <li>Responsive, accessible layout for desktop and mobile</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">HTML5</span>
+            <span class="chip">CSS3</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">Python</span>
+          </div>
+          <a class="proj-cta" href="https://github.com/ubsudhishna-ai/Grilled_Chicken" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="sec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title">Skills</h2>
+        <p class="sec-note">Languages and tools I've used in real projects.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <div class="skill-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          </div>
+          <h4>Languages</h4>
+          <div class="chips">
+            <span class="chip">Python</span>
+            <span class="chip">TypeScript</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">C</span>
+            <span class="chip">HTML5</span>
+            <span class="chip">CSS3</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          </div>
+          <h4>Frameworks &amp; Libraries</h4>
+          <div class="chips">
+            <span class="chip">Next.js</span>
+            <span class="chip">React</span>
+            <span class="chip">Three.js</span>
+            <span class="chip">React Three Fiber</span>
+            <span class="chip">Tailwind CSS</span>
+            <span class="chip">Framer Motion</span>
+            <span class="chip">Zod</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.2 6.3L20.5 10l-5.1 3.7L17 20l-5-3.4L7 20l1.6-6.3L3.5 10l6.3-1.7L12 2z"></path></svg>
+          </div>
+          <h4>Focus Areas</h4>
+          <div class="chips">
+            <span class="chip">Artificial Intelligence</span>
+            <span class="chip">Spatial Reasoning</span>
+            <span class="chip">UI / UX</span>
+            <span class="chip">3D Rendering</span>
+            <span class="chip">Accessibility</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume" class="sec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">04</span>
+        <h2 class="sec-title">Resume</h2>
+        <p class="sec-note">A one-page snapshot — print or save it as a PDF.</p>
+      </div>
+      <div class="resume-card reveal">
+        <div class="resume-head">
+          <div class="resume-id">
+            <img class="resume-avatar" src="images/portrait.jpg" alt="U. Baby Sudhishna" width="140" height="140">
+            <div>
+              <div class="resume-name">U. Baby Sudhishna</div>
+              <div class="resume-role">B.Tech Artificial Intelligence · First Year · Amrita Vishwa Vidyapeetham</div>
+            </div>
+          </div>
+          <div class="resume-contact">
+            <a href="mailto:u.b.sudhishna@gmail.com">u.b.sudhishna@gmail.com</a><br>
+            <a href="https://github.com/ubsudhishna-ai" target="_blank" rel="noopener">github.com/ubsudhishna-ai</a>
+          </div>
+        </div>
+
+        <div class="resume-block">
+          <h4>Education</h4>
+          <div class="resume-row">
+            <div>
+              <div class="r-main">Amrita Vishwa Vidyapeetham</div>
+              <div class="r-sub">B.Tech · Artificial Intelligence · First Year</div>
+            </div>
+            <div class="r-side">9.42 CGPA · Sem 1</div>
+          </div>
+          <div class="resume-row">
+            <div>
+              <div class="r-main">Narayana</div>
+              <div class="r-sub">Class 12 · Senior Secondary</div>
+            </div>
+            <div class="r-side">96.9%</div>
+          </div>
+          <div class="resume-row">
+            <div>
+              <div class="r-main">The Hyderabad Public School</div>
+              <div class="r-sub">Class 10 · ICSE Board</div>
+            </div>
+            <div class="r-side">95.8%</div>
+          </div>
+        </div>
+
+        <div class="resume-block">
+          <h4>Projects</h4>
+          <ul class="resume-list">
+            <li><strong>RoomCraft AI</strong> — AI-assisted interior design studio with a 2D floor plan, synchronized Three.js 3D room, budget tracking and layout scoring. Next.js, TypeScript, Three.js, Tailwind CSS.</li>
+            <li><strong>Grilled Chicken</strong> — interactive recipe builder with scaled ingredients, step timers and cook mode. HTML5, CSS3, JavaScript, Python.</li>
+          </ul>
+        </div>
+
+        <div class="resume-block">
+          <h4>Skills</h4>
+          <ul class="resume-list">
+            <li><strong>Languages:</strong> Python, TypeScript, JavaScript, C, HTML5, CSS3</li>
+            <li><strong>Frameworks &amp; Libraries:</strong> Next.js, React, Three.js, React Three Fiber, Tailwind CSS, Framer Motion, Zod</li>
+            <li><strong>Focus Areas:</strong> Artificial Intelligence, Spatial Reasoning, UI / UX, 3D Rendering, Accessibility</li>
+          </ul>
+        </div>
+
+        <div class="hero-actions resume-actions" style="margin-top:32px">
+          <a href="mailto:u.b.sudhishna@gmail.com" class="btn btn-primary">Email me ↗</a>
+          <button type="button" class="btn btn-ghost" onclick="window.print()">Print / Save as PDF</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="sec">
+    <div class="wrap">
+      <div class="contact reveal">
+        <h2>Let's build something together.</h2>
+        <p>
+          Open to collaborations, club projects and internship conversations. Reach me by email or
+          find my work on GitHub.
+        </p>
+        <div class="contact-actions">
+          <a href="mailto:u.b.sudhishna@gmail.com" class="btn btn-primary">u.b.sudhishna@gmail.com ↗</a>
+          <a href="https://github.com/ubsudhishna-ai" target="_blank" rel="noopener" class="btn btn-ghost">github.com/ubsudhishna-ai ↗</a>
+          <a href="https://interior-design-gold-mu.vercel.app" target="_blank" rel="noopener" class="btn btn-ghost">Live: RoomCraft AI ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>© 2026 U. Baby Sudhishna</span>
+  <span>Built with care · <a href="https://github.com/ubsudhishna-ai" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:u.b.sudhishna@gmail.com">Email</a></span>
+</footer>
+
+<script>
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){
+      els.forEach(function(el){ el.classList.add('in'); });
+    } else {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        });
+      }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+      els.forEach(function(el){ io.observe(el); });
+    }
+
+    // scroll progress
+    var bar = document.getElementById('progress');
+    function onScroll(){
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+      bar.style.width = pct + '%';
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+
+    // scrollspy
+    var links = Array.prototype.slice.call(document.querySelectorAll('#navlinks a'));
+    var map = {};
+    links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+    var secs = Object.keys(map).map(function(id){ return document.getElementById(id); }).filter(Boolean);
+    if('IntersectionObserver' in window && secs.length){
+      var spy = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){
+            links.forEach(function(a){ a.classList.remove('active'); });
+            if(map[e.target.id]) map[e.target.id].classList.add('active');
+          }
+        });
+      }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+      secs.forEach(function(s){ spy.observe(s); });
+    }
+  })();
+</script>
+
+</body>
+</html>
